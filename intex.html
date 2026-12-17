@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEOUL EDUCATION | Korean Language Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
+:root {
+ --blue:#102d59;
+ --gold:#f2bd50;
+ --white:#fff;
+ --light:#f4f7fc;
+}
+
+body {
+ font-family:'Poppins',sans-serif;
+ background:var(--light);
+ color:#222;
+}
+
+header {
+ background:rgba(16,45,89,.97);
+ color:white;
+ padding:17px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 15px #0002;
+}
+
+.logo {
+ font-size:24px;
+ font-weight:800;
+}
+
+.logo span {
+ color:var(--gold);
+}
+
+nav {
+ display:flex;
+ gap:25px;
+}
+
+nav a {
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ transition:.3s;
+}
+
+nav a:hover {
+ color:var(--gold);
+}
+
+.menu-btn {
+ display:none;
+ background:none;
+ color:white;
+ border:none;
+ font-size:25px;
+}
+
+.hero {
+ min-height:590px;
+ background:
+ linear-gradient(90deg,#081e40e8,#102d5970),
+ url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600')
+ center/cover;
+ display:flex;
+ align-items:center;
+ padding:60px 8%;
+ color:white;
+}
+
+.hero-content {
+ max-width:650px;
+ animation:appear 1.2s ease;
+}
+
+.hero h1 {
+ font-size:53px;
+ line-height:1.2;
+ margin-bottom:20px;
+}
+
+.hero h1 span {
+ color:var(--gold);
+}
+
+.hero p {
+ line-height:1.9;
+ font-size:16px;
+ color:#eee;
+}
+
+.btn {
+ display:inline-block;
+ padding:14px 30px;
+ background:var(--gold);
+ color:#102d59;
+ border:none;
+ border-radius:30px;
+ text-decoration:none;
+ font-weight:700;
+ cursor:pointer;
+ margin-top:25px;
+ transition:.3s;
+}
+
+.btn:hover {
+ transform:translateY(-4px);
+ background:white;
+}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ background:white;
+ margin:-45px auto 40px;
+ position:relative;
+ width:85%;
+ border-radius:18px;
+ box-shadow:0 8px 30px #0001;
+ padding:25px;
+ text-align:center;
+}
+
+.stat h2 {
+ color:var(--blue);
+ font-size:30px;
+}
+
+.stat p {
+ color:#777;
+ font-size:13px;
+}
+
+section {
+ padding:75px 8%;
+}
+
+.section-title {
+ text-align:center;
+ margin-bottom:45px;
+}
+
+.section-title small {
+ color:#d39b27;
+ font-weight:700;
+ letter-spacing:3px;
+}
+
+.section-title h2 {
+ color:var(--blue);
+ font-size:35px;
+ margin-top:10px;
+}
+
+.courses {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:28px;
+}
+
+.course-card {
+ background:white;
+ border:1px solid #e5e9f1;
+ border-radius:20px;
+ overflow:hidden;
+ box-shadow:0 7px 25px #0000000d;
+ transition:.4s;
+}
+
+.course-card:hover {
+ transform:translateY(-10px);
+ box-shadow:0 15px 35px #102d5922;
+}
+
+.course-card img {
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ border-bottom:4px solid var(--gold);
+}
+
+.course-info {
+ padding:25px;
+}
+
+.course-info h3 {
+ color:var(--blue);
+ font-size:20px;
+ margin-bottom:12px;
+}
+
+.course-info p {
+ color:#777;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.price {
+ color:#c58c18;
+ font-size:22px;
+ font-weight:800;
+ margin-top:15px;
+}
+
+.course-info button {
+ width:100%;
+ border:0;
+ padding:13px;
+ border-radius:10px;
+ background:var(--blue);
+ color:white;
+ cursor:pointer;
+ margin-top:15px;
+ font-weight:bold;
+}
+
+.course-info button:hover {
+ background:var(--gold);
+ color:var(--blue);
+}
+
+.about {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+
+.about img {
+ width:100%;
+ height:380px;
+ object-fit:cover;
+ border-radius:25px;
+ border:7px solid white;
+ box-shadow:0 10px 30px #0002;
+}
+
+.about h2 {
+ color:var(--blue);
+ font-size:35px;
+ margin-bottom:20px;
+}
+
+.about p {
+ color:#666;
+ line-height:2;
+}
+
+.features {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-top:25px;
+}
+
+.feature {
+ background:white;
+ padding:17px;
+ border-radius:12px;
+ border-left:4px solid var(--gold);
+ font-weight:600;
+ font-size:14px;
+}
+
+.teachers {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:25px;
+}
+
+.teacher {
+ background:white;
+ border:2px solid #e3e9f2;
+ border-radius:18px;
+ overflow:hidden;
+ text-align:center;
+ padding-bottom:20px;
+}
+
+.teacher img {
+ width:100%;
+ height:250px;
+ object-fit:cover;
+}
+
+.teacher h3 {
+ color:var(--blue);
+ margin-top:15px;
+}
+
+.teacher p {
+ color:#888;
+ font-size:13px;
+}
+
+.reviews {
+ background:var(--blue);
+ color:white;
+}
+
+.reviews .section-title h2 {
+ color:white;
+}
+
+.review-grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+
+.review {
+ background:#ffffff12;
+ border:1px solid #ffffff33;
+ border-radius:17px;
+ padding:25px;
+ line-height:1.8;
+}
+
+.review h3 {
+ color:var(--gold);
+ margin-top:15px;
+}
+
+.register {
+ background:
+ linear-gradient(#102d59d9,#102d59e8),
+ url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200')
+ center/cover;
+ color:white;
+}
+
+.register .section-title h2 {
+ color:white;
+}
+
+.form-box {
+ max-width:550px;
+ background:white;
+ padding:35px;
+ margin:auto;
+ border-radius:22px;
+ border:4px solid var(--gold);
+ box-shadow:0 10px 30px #0003;
+}
+
+.form-box input,
+.form-box select {
+ width:100%;
+ padding:14px;
+ margin-bottom:15px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-family:inherit;
+}
+
+.form-box button {
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:var(--gold);
+ color:var(--blue);
+ font-weight:800;
+ cursor:pointer;
+}
+
+#result {
+ color:green;
+ text-align:center;
+ margin-top:15px;
+}
+
+.contact-grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.contact-card {
+ background:white;
+ padding:30px 15px;
+ border:2px solid #e4eaf3;
+ border-radius:18px;
+ text-align:center;
+}
+
+.contact-card h3 {
+ color:var(--blue);
+ margin-bottom:10px;
+}
+
+footer {
+ background:#081e40;
+ color:white;
+ padding:40px 8%;
+ text-align:center;
+}
+
+footer h2 {
+ color:var(--gold);
+ margin-bottom:15px;
+}
+
+footer p {
+ color:#bbb;
+ font-size:13px;
+ margin-top:10px;
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(35px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:800px) {
+ header {padding:15px 5%;}
+ .menu-btn {display:block;}
+ nav {
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;
+  width:100%;
+  background:var(--blue);
+  flex-direction:column;
+  padding:25px;
+ }
+ nav.active {display:flex;}
+ .hero {min-height:500px;}
+ .hero h1 {font-size:37px;}
+ .stats {width:92%;padding:15px 5px;}
+ .stat h2 {font-size:22px;}
+ .about {grid-template-columns:1fr;}
+ .contact-grid {grid-template-columns:1fr;}
+ section {padding:55px 6%;}
+}
+
+@media(max-width:450px) {
+ .hero h1 {font-size:30px;}
+ .section-title h2 {font-size:27px;}
+ .stats {grid-template-columns:1fr;gap:15px;}
+ .features {grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SEOUL <span>EDUCATION 🇰🇷</span></div>
+
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+ <nav id="nav">
+  <a href="#home">Bosh sahifa</a>
+  <a href="#courses">Kurslar</a>
+  <a href="#about">Biz haqimizda</a>
+  <a href="#teachers">Ustozlar</a>
+  <a href="#contact">Aloqa</a>
+ </nav>
+</header>
+
+<!-- BOSH SAHIFA -->
+<div class="hero" id="home">
+ <div class="hero-content">
+  <h1>Koreys tilini <span>biz bilan</span> o‘rganing!</h1>
+  <p>
+   Koreys tilini noldan o‘rganing.
+   TOPIK imtihoniga tayyorlaning.
+   O‘z kelajagingiz uchun bugun harakat boshlang!
+  </p>
+  <a href="#register" class="btn">HOZIROQ YOZILISH →</a>
+ </div>
+</div>
+
+<!-- STATISTIKA -->
+<div class="stats">
+ <div class="stat">
+  <h2>200+</h2>
+  <p>O‘quvchilar</p>
+ </div>
+ <div class="stat">
+  <h2>10+</h2>
+  <p>Malakali ustozlar</p>
+ </div>
+ <div class="stat">
+  <h2>95%</h2>
+  <p>Mamnun o‘quvchilar</p>
+ </div>
+</div>
+
+<!-- KURSLAR -->
+<section id="courses">
+ <div class="section-title">
+  <small>TA'LIM YO‘NALISHLARI</small>
+  <h2>Bizning kurslarimiz</h2>
+ </div>
+
+ <div class="courses">
+
+  <div class="course-card">
+   <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800">
+   <div class="course-info">
+    <h3>🇰🇷 Boshlang‘ich kurs</h3>
+    <p>Hangul alifbosi, so‘zlar, talaffuz va boshlang‘ich grammatika.</p>
+    <div class="price">400 000 so‘m</div>
+    <button onclick="selectCourse('Boshlang‘ich kurs')">Kursga yozilish</button>
+   </div>
+  </div>
+
+  <div class="course-card">
+   <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800">
+   <div class="course-info">
+    <h3>📚 O‘rta daraja</h3>
+    <p>Murakkab grammatika, matn yozish va erkin suhbatlashish.</p>
+    <div class="price">500 000 so‘m</div>
+    <button onclick="selectCourse('O‘rta daraja')">Kursga yozilish</button>
+   </div>
+  </div>
+
+  <div class="course-card">
+   <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=800">
+   <div class="course-info">
+    <h3>🎓 TOPIK kursi</h3>
+    <p>TOPIK imtihoniga tayyorlov va testlar bilan ishlash.</p>
+    <div class="price">600 000 so‘m</div>
+    <button onclick="selectCourse('TOPIK kursi')">Kursga yozilish</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- BIZ HAQIMIZDA -->
+<section id="about">
+ <div class="about">
+  <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900">
+
+  <div>
+   <h2>Nega aynan biz?</h2>
+   <p>
+    SEOUL EDUCATION koreys tilini sifatli o‘rgatish
+    va o‘quvchilarni yangi imkoniyatlarga tayyorlash
+    uchun tashkil etilgan ta'lim markazidir.
+   </p>
+
+   <div class="features">
+    <div class="feature">✓ Tajribali ustozlar</div>
+    <div class="feature">✓ Zamonaviy darslar</div>
+    <div class="feature">✓ TOPIK tayyorlov</div>
+    <div class="feature">✓ Qulay dars jadvali</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- USTOZLAR -->
+<section id="teachers">
+ <div class="section-title">
+  <small>BIZNING JAMOA</small>
+  <h2>Malakali ustozlar</h2>
+ </div>
+
+ <div class="teachers">
+  <div class="teacher">
+   <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=700">
+   <h3>Koreys tili ustozi</h3>
+   <p>TOPIK mutaxassisi</p>
+  </div>
+
+  <div class="teacher">
+   <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700">
+   <h3>Koreys tili ustozi</h3>
+   <p>Grammatika mutaxassisi</p>
+  </div>
+ </div>
+</section>
+
+<!-- FIKRLAR -->
+<section class="reviews">
+ <div class="section-title">
+  <small>O‘QUVCHILAR FIKRI</small>
+  <h2>Biz haqimizda fikrlar</h2>
+ </div>
+
+ <div class="review-grid">
+  <div class="review">
+   ⭐⭐⭐⭐⭐
+   <p>Darslar juda tushunarli va qiziqarli.</p>
+   <h3>O‘quvchi</h3>
+  </div>
+
+  <div class="review">
+   ⭐⭐⭐⭐⭐
+   <p>Ustozlar juda yaxshi tushuntirishadi.</p>
+   <h3>O‘quvchi</h3>
+  </div>
+
+  <div class="review">
+   ⭐⭐⭐⭐⭐
+   <p>Koreys tilini o‘rganishimga yordam berdi.</p>
+   <h3>O‘quvchi</h3>
+  </div>
+ </div>
+</section>
+
+<!-- RO‘YXATDAN O‘TISH -->
+<section class="register" id="register">
+ <div class="section-title">
+  <small>QABUL DAVOM ETMOQDA</small>
+  <h2>Kursga yoziling!</h2>
+ </div>
+
+ <div class="form-box">
+  <form id="registrationForm">
+
+   <input type="text" id="name"
+    placeholder="Ism va familiyangiz" required>
+
+   <input type="tel" id="phone"
+    placeholder="Telefon raqamingiz" required>
+
+   <select id="course" required>
+    <option value="">Kursni tanlang</option>
+    <option>Boshlang‘ich kurs</option>
+    <option>O‘rta daraja</option>
+    <option>TOPIK kursi</option>
+   </select>
+
+   <button type="submit">ARIZA YUBORISH →</button>
+   <p id="result"></p>
+
+  </form>
+ </div>
+</section>
+
+<!-- ALOQA -->
+<section id="contact">
+ <div class="section-title">
+  <small>BIZ BILAN BOG‘LANING</small>
+  <h2>Aloqa ma'lumotlari</h2>
+ </div>
+
+ <div class="contact-grid">
+  <div class="contact-card">
+   <h3>📞 Telefon</h3>
+   <p>+998 90 000 00 00</p>
+  </div>
+
+  <div class="contact-card">
+   <h3>📍 Manzil</h3>
+   <p>Urganch shahri</p>
+  </div>
+
+  <div class="contact-card">
+   <h3>✉️ Telegram</h3>
+   <p>@seoul_education</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h2>SEOUL EDUCATION 🇰🇷</h2>
+ <p>Koreys tilini o‘rganish sari birinchi qadamingiz!</p>
+ <p>© 2026 Seoul Education. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+ document.getElementById("nav").classList.toggle("active");
+}
+
+function selectCourse(course) {
+ document.getElementById("course").value = course;
+ document.getElementById("register").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+document.getElementById("registrationForm")
+.addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ let name = document.getElementById("name").value;
+ let phone = document.getElementById("phone").value;
+ let course = document.getElementById("course").value;
+
+ document.getElementById("result").innerHTML =
+ "✓ Rahmat, " + name +
+ "! Arizangiz qabul qilindi. Siz bilan bog‘lanamiz.";
+
+ console.log("Ariza:", {
+  name:name,
+  phone:phone,
+  course:course
+ });
+
+ this.reset();
+});
+
+</script>
+
+</body>
+</html>
+
